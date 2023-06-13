@@ -6,12 +6,12 @@ Port Name | Direction | Size (bit)
 -------|-------|-----------
 Mout_oe_ram | output | 1
 Mout_we_ram | output | 1
-Mout_addr_ram | output | Address size
-Mout_Wdata_ram | output | Data size
-Mout_data_ram_size | output | Log2(Data size)
+Mout_addr_ram | output | 32 / 64
+Mout_Wdata_ram | output | 32 / 64
+Mout_data_ram_size | output | 6 / 7
 Mout_back_pressure | input | 1
 M_DataRdy | input | 1 
-M_RData_ram | input | Data size
+M_RData_ram | input | 32 / 64
 M_back_pressure | output | 1
 
 Bambu can use a custom interface to exchange information with the external components that consist of the following ports:
