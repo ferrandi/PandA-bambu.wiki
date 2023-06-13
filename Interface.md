@@ -14,7 +14,7 @@ M_DataRdy | input | 1
 M_RData_ram | input | 32 / 64
 M_back_pressure | output | 1
 
-Bambu can use a custom interface to exchange information with the external components that consist of the following ports:
+Bambu can use a custom interface to exchange information between the accelerator and the external components that consist of the following ports:
 
 * Mout_oe_ram is set to one when the accelerator wants to perform a read operation on the bus
 * Mout_we_ram is set to one when the accelerator wants to perform a write operation on the bus
