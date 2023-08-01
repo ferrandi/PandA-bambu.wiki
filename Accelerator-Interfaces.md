@@ -11,7 +11,7 @@ The Minimal Memory Interface Protocol is composed of the following seven signals
 | oe           | Output      | 1 bit                   | Output Enable: Asserted by the master to indicate a read request.                                          |
 | we           | Output      | 1 bit                   | Write Enable: Asserted by the master to indicate a write request.                                          |
 | addr         | Output      | 32/64 bits              | Address Bus: Carries the memory address of the data to be read from or written to.                          |
-| data_size    | Output      | ceil(log2(Wdata bitsize)) | Data Size Bus: Specifies the requested write bitsize as a binary number from 0 to the size of the Wdata bus. |
+| data_size    | Output      | ceil(log2(Wdata)) | Data Size Bus: Specifies the requested write bitsize as a binary number from 0 to the size of the Wdata bus. |
 | Wdata        | Output      | Variable                 | Write Data Bus: Carries the data to be written into the memory module during write requests.               |
 | Rdata        | Input       | Variable                 | Read Data Bus: Carries the requested data from the memory module during read requests.                     |
 | DataRdy      | Input       | 1 bit                   | Data Ready: Asserted by the memory module to indicate the completion of a read or write request.           |
