@@ -13,7 +13,7 @@ Interface pragmas have the following syntax (**case sensitive**):
 * `direct` must be added **if** `interface_type` is `m_axi`;
 * `bundle_name` can be used **if** `interface_type` is `m_axi`, to create one instance of the interface for every bundle name. Signals associated with the same bundle name will share the interface, while signals using different bundle names will use different interfaces. If no bundle is specified, all signals will share the same interface. The default bundle name is `gmem`.
 
-Available interface types are: `none`, `none_registered`, `bus`, `fifo`, `handshake`, `valid`, `o_valid`, `acknowledge`, `array`, `m_axi`, `axis`. More detailed information on each interface type will be available on a different page of the Wiki.
+Available interface types are: `none`, `none_registered`, `bus` ([minimal memory interface](https://github.com/ferrandi/PandA-bambu/wiki/Accelerator-Interfaces#minimal-memory-interface-protocol)), `fifo`, `handshake`, `valid`, `o_valid`, `acknowledge`, `array`, `m_axi`, `axis`. More detailed information on each interface type will be available on a different page of the Wiki.
 
 ### Examples
 
