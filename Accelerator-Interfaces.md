@@ -1,6 +1,6 @@
 # Minimal Memory Interface Protocol
 
-The **Minimal Memory Interface Protocol** is a hardware memory interface designed to act as an on-chip bus. This protocol is specifically designed to offer a compact and straightforward interface while maintaining efficient data transfer for both read and write operations. The protocol utilizes a set of seven signals, each serving a specific purpose in the data transfer process.
+The **Minimal Memory Interface Protocol** is a hardware memory interface designed to act as an on-chip bus, and it is used by Bambu as the default accelerator interface. This protocol is specifically designed to offer a compact and straightforward interface while maintaining efficient data transfer for both read and write operations. The protocol utilizes a set of seven signals, each serving a specific purpose in the data transfer process.
 
 ## Interface Signals
 
@@ -50,3 +50,25 @@ The Minimal Memory Interface Protocol operates as follows:
    - Once the write operation is complete, the memory module asserts the **DataRdy** signal.
 
 The Minimal Memory Interface Protocol offers several advantages, including its simplicity, flexibility, efficiency, and low overhead. To enable multiple outstanding requests, it is possible to implement a pipelined version of the minimal interface protocol.
+
+# Inferred interfaces
+
+When the `--generate-interface=INFER` option is specified, Bambu evaluates the following factors, in order of precedence, to set the correct interface protocol for each argument of the top function:
+
+1. Presence of a user-specified XML file (`--interface-xml-filename=<filename>`)
+2. Presence of `HLS_interface` pragmas in the code
+3. Default assignment according to the argument type
+
+In cases 1. and 2. the user selects the desired interfaces for one or more function arguments through the options described [here](https://github.com/ferrandi/PandA-bambu/wiki/Supported-pragmas#interface-pragmas). For all arguments without a specification, and in case 3., the following table applies:
+
+| C argument type       | Direction   | Interface protocol  |
+|--------------|-------------|--------------------------|
+| Scalar (pass by value) | in | `none` |
+| Scalar (pass by value) | out | `none` |
+| Scalar (pass by value) | in/out | `none` |
+| Array | in | `array` |
+| Array | out | `array` |
+| Array | in/out | `array` |
+| Pointer or reference | in | `none` |
+| Pointer or reference | out | `valid` |
+| Pointer or reference | in/out | `o_valid` |
