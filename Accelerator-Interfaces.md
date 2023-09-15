@@ -64,8 +64,6 @@ In cases 1. and 2. the user selects the desired interfaces for one or more funct
 | C argument type       | Direction   | Interface protocol  |
 |--------------|-------------|--------------------------|
 | Scalar (pass by value) | in | `none` |
-| Array | in | `array` |
-| Array | out | `array` |
 | Array | in/out | `array` |
 | Pointer or reference | in | `none` |
 | Pointer or reference | out | `valid` |
