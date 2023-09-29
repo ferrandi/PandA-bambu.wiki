@@ -3,7 +3,7 @@ To execute the pre-built AppImage distribution of PandA Bambu HLS on a CentOS/RH
 
 ### Install prerequisites 
 Running the AppImage requires Fuse to be installed. Also, PandA Bambu needs GCC and its libraries to successfully run the frontend compilers.
-You can install the required packages using dnf package manager:
+You can install the required packages using dnf or yum package manager:
 ```bash
 sudo dnf install -y fuse-libs gcc gcc-c++ glibc-devel.i686 libgcc.i686 libstdc++-devel.i686 ncurses-devel.i686
 ```
