@@ -25,6 +25,7 @@ AMD | Zynq-7000 XC7Z020 | <p> xc7z020-1clg484 (ISE) <p> xc7z020-1clg484-VVD (Viv
 AMD | Zynq-7000 XC7Z045 | xc7z045-2ffg900-VVD
 AMD | Kintex UltraScale U060 | xcku060-3ffva1156-VVD*
 AMD | Virtex UltraScale+ (Alveo U280) | xcu280-2Lfsvh2892-VVD*
+AMD | Virtex UltraScale+ (Alveo U55C) | xcu55c-2Lfsvh2892-VVD*
 
 \* URAM inference is currently not supported.
 
