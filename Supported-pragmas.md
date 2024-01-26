@@ -6,11 +6,11 @@ When the `--generate-interface=INFER` option is set, the user is responsible for
 
 Interface pragmas have the following syntax (**case sensitive**):
 
-`#pragma HLS_interface <signal_name> <interface_type> [direct] [bundle=<bundle_name>]`
+`#pragma HLS_interface port=<signal_name> mode=<interface_type> [offset=direct] [bundle=<bundle_name>]`
 
 * `signal_name` is the name of the variable that must be associated with the interface;
 * `interface_type` identifies what kind of interface will be generated;
-* `direct` must be added **if** `interface_type` is `m_axi`;
+* `offset=direct` must be added **if** `interface_type` is `m_axi`;
 * `bundle_name` can be used **if** `interface_type` is `m_axi`, to create one instance of the interface for every bundle name. Signals associated with the same bundle name will share the interface, while signals using different bundle names will use different interfaces. If no bundle is specified, all signals will share the same interface. The default bundle name is `gmem`.
 
 Available interface types are: `none` (corresponding to Xilinx [ap_none](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/Port-Level-I/O-No-Protocol)), `none_registered` ([ap_none](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/Port-Level-I/O-No-Protocol) with registered ports), `bus` ([minimal memory interface](https://github.com/ferrandi/PandA-bambu/wiki/Accelerator-Interfaces#minimal-memory-interface-protocol)), `fifo` (Xilinx [ap_fifo](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/FIFO-Interfaces)), `handshake` (Xilinx [ap_hs](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/Port-Level-I/O-Wire-Handshakes)), `valid` (Xilinx [ap_vld](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/Port-Level-I/O-Wire-Handshakes)), `o_valid` (Xilinx [ap_ovld](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/Port-Level-I/O-Wire-Handshakes)), `acknowledge` (Xilinx [ap_ack](https://docs.xilinx.com/r/2022.1-English/ug1399-vitis-hls/Port-Level-I/O-Wire-Handshakes)), `array` (Xilinx [ap_memory](https://docs.xilinx.com/r/2022.2-English/ug1399-vitis-hls/Port-Level-I/O-Memory-Interface-Protocol)), `m_axi` ([AXI4-Master](https://docs.xilinx.com/r/2022.2-English/ug1399-vitis-hls/AXI4-Master-Interface)), `axis` ([AXI4-Stream](https://docs.xilinx.com/r/2022.2-English/ug1399-vitis-hls/AXI4-Stream-Interfaces)).
