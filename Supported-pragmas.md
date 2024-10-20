@@ -6,7 +6,7 @@ When the `--generate-interface=INFER` option is set, the user is responsible for
 
 Interface pragmas have the following syntax (**case sensitive**):
 
-`#pragma HLS_interface port=<signal_name> mode=<interface_type> [offset=direct] [bundle=<bundle_name>]`
+`#pragma HLS interface port=<signal_name> mode=<interface_type> [offset=direct] [bundle=<bundle_name>]`
 
 * `signal_name` is the name of the variable that must be associated with the interface;
 * `interface_type` identifies what kind of interface will be generated;
